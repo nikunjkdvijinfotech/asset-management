@@ -1,6 +1,6 @@
 require("dotenv").config()
-const app = require("./src/app")
-const mongoose = require("./src/db/db")
+const app = require("../app")
+const mongoose = require("../db/db")
 mongoose();
 
 

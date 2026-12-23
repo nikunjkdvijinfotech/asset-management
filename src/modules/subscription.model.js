@@ -23,7 +23,7 @@ const subcribSchema = new mongoose.Schema({
         enum: ["active", "expired"],
         default: "active"
     }
-})
+}, { timestamps: true })
 
 const subcribModel = mongoose.model("subcrib", subcribSchema)
 module.exports = subcribModel
