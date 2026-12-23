@@ -6,6 +6,8 @@
     "init": "^0.1.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
-    "nodemon": "^3.1.14"
+    "multer": "^2.5.0",
+    "nodemon": "^3.1.14",
+    "stripe": "^23.4.0"
   }
 }

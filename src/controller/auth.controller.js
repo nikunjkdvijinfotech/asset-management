@@ -91,7 +91,6 @@ async function admin(req, res) {
 
 
 // login api
-
 async function login(req, res) {
 
     const { name, email, password } = req.body
@@ -120,7 +119,7 @@ async function login(req, res) {
         id: user._id,
         role: user.role
     }, process.env.JWT_PRIVET_KEY,
-        { expiresIn: "1D" }
+        { expiresIn: "2m" }
     )
 
     const refreshToken = jwt.sign({
@@ -141,7 +140,6 @@ async function login(req, res) {
 }
 
 //password update
-
 async function updatePassword(req, res) {
     try {
 
@@ -156,7 +154,7 @@ async function updatePassword(req, res) {
         if (!user) {
             return res.status(404).send({ message: "user not found." });
         }
-        
+
 
         const ismatch = await bcrypt.compare(oldPassword, user.password)
         if (!ismatch) {
@@ -167,7 +165,7 @@ async function updatePassword(req, res) {
         const newpassword = await bcrypt.hash(newPassword, 10)
 
         user.password = newpassword;
-        user.save();
+        await user.save();
         return res.status(200).send({ message: "password updated successfully..." })
 
     } catch (error) {
@@ -176,4 +174,42 @@ async function updatePassword(req, res) {
 
 
 }
-module.exports = { user, admin, login, updatePassword }
+//refresh token
+
+async function refreshToken(req, res) {
+    try {
+
+        const { token } = req.body;
+
+        if (!token) {
+            return res.status(400).send({ message: "refreshToken required..." })
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_REFRESH_KEY)
+
+        const session = await sessionModel.findOne({
+            refreshToken: token,
+            userId: decoded.id
+        })
+        if (!session || session.expiresAt < Date.now()) {
+            return res.status(400).send({ message: "refreshToken expires..." })
+
+        }
+        const newToken = jwt.sign({
+            id: decoded.id,
+            role: decoded.role
+        }, process.env.JWT_PRIVET_KEY, { expiresIn: "2m" })
+
+        session.token = newToken
+        await session.save()
+
+        return res.status(200).send({ message: "token created sucsessfully...", token: newToken })
+
+    }
+    catch (error) {
+        return res.status(500).send({ message: "internel error.", error: error.message })
+
+    }
+}
+
+module.exports = { user, admin, login, updatePassword, refreshToken }

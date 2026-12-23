@@ -20,5 +20,8 @@ routes.post("/login", authcontroller.login)
 //password update
 routes.post("/updatePassword", auth.user, authcontroller.updatePassword)
 
+// refresh token
+routes.post("/refresh-token", authcontroller.refreshToken)
+
 
 module.exports = routes;
