@@ -1,6 +1,6 @@
-const authcontroller=require("../controller/auth.controller");
-const express=require("express")
-const auth=require("../midlwer/auth.middlewer")
+const authcontroller = require("../controller/auth.controller");
+const express = require("express")
+const auth = require("../midlwer/auth.middlewer")
 const routes = express.Router();
 
 
@@ -8,11 +8,14 @@ const routes = express.Router();
 
 // all api routes
 
-routes.post("/acoount",auth.user,authcontroller.account)
+
+//  account create API
+routes.post("/user", authcontroller.user)
+routes.post("/admin", auth.user, auth.admin, authcontroller.admin)
+
+
+// login
+routes.post("/login", authcontroller.login)
 
 
 module.exports = routes;
-
-
-
-

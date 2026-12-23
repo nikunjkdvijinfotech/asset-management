@@ -6,14 +6,12 @@ async function user(req, res, next) {
 
     const tokens = req.headers.authorization;
 
-    if (!tokens || !tokens.startsWith("Bearer ")) {
+    if (!tokens ) {
         return res.status(401).send({ message: "token required.." })
     }
 
     const token = tokens.substring(7);
-    if (!token) {
-        return res.status(401).send({ message: "token required.." })
-    }
+   
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_PRIVET_KEY)
