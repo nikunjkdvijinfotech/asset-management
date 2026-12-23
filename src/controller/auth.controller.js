@@ -110,8 +110,6 @@ async function login(req, res) {
         return res.status(400).send({ message: "you don`t have account" })
     }
 
-
-
     const isPassword = await bcrypt.compare(password, user.password)
 
     if (!isPassword) {
@@ -131,7 +129,7 @@ async function login(req, res) {
     }, process.env.JWT_REFRESH_KEY,
         { expiresIn: "7d" })
 
-  await  sessionModel.create({
+    await sessionModel.create({
         userId: user._id,
         token: token,
         refreshToken: refreshToken,
@@ -142,4 +140,40 @@ async function login(req, res) {
 
 }
 
-module.exports = { user, admin, login }
+//password update
+
+async function updatePassword(req, res) {
+    try {
+
+        const { newPassword, oldPassword } = req.body
+
+        if (!newPassword || !oldPassword) {
+            return res.status(401).send({ message: "oldPassword and newPassword required." })
+        }
+
+        const user = await userModel.findById(req.user.id);
+
+        if (!user) {
+            return res.status(404).send({ message: "user not found." });
+        }
+        
+
+        const ismatch = await bcrypt.compare(oldPassword, user.password)
+        if (!ismatch) {
+            return res.status(401).send({ message: "old password incorrect..." })
+        }
+
+
+        const newpassword = await bcrypt.hash(newPassword, 10)
+
+        user.password = newpassword;
+        user.save();
+        return res.status(200).send({ message: "password updated successfully..." })
+
+    } catch (error) {
+        return res.status(500).send({ message: "internel error", error: error.message })
+    }
+
+
+}
+module.exports = { user, admin, login, updatePassword }

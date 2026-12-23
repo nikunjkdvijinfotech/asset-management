@@ -17,5 +17,8 @@ routes.post("/admin", auth.user, auth.admin, authcontroller.admin)
 // login
 routes.post("/login", authcontroller.login)
 
+//password update
+routes.post("/updatePassword", auth.user, authcontroller.updatePassword)
+
 
 module.exports = routes;
