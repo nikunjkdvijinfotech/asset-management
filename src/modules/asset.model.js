@@ -9,7 +9,7 @@ const assetSchema = new mongoose.Schema({
     },
     project: {
         type: mongoose.Schema.Types.ObjectId,
-        refL: "project",
+        ref: "project",
         required: true
     },
     filename: {
@@ -27,9 +27,13 @@ const assetSchema = new mongoose.Schema({
     url: {
         type: String,
         required: true,
+    },
+    fileId: {
+        type: String,
+        required: true,
     }
 
 }, { timestamps: true })
 
 const assetsModel = mongoose.model("asset", assetSchema)
-module.exports = assetModel;
+module.exports = assetsModel;

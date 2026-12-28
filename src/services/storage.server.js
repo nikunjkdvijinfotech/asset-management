@@ -1,14 +1,14 @@
-const { Imagekit, toFile } = require("@imagekit/nodejs");
+const { ImageKit, toFile } = require("@imagekit/nodejs");
 
-const imagekit = new Imagekit({
+const imagekit = new ImageKit({
     privateKey: process.env.IMAGEKIT_PRIVET_KEY
 });
 
 async function uplodfile(buffer, filename, folder = "/assets") {
     const file = await toFile(buffer, filename)
-    const result = await imagekit.file.upload({
+    const result = await imagekit.files.upload({
         file,
-        filename,
+        fileName: filename,
         folder
     });
     return {
@@ -18,7 +18,7 @@ async function uplodfile(buffer, filename, folder = "/assets") {
 }
 
 async function deleteFile(fileId) {
-    return await imagekit.file.delete(fileId);
+    return await imagekit.files.delete(fileId);
 
 }
 module.exports = { uplodfile, deleteFile }

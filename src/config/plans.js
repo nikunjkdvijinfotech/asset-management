@@ -12,3 +12,4 @@ const plans = {
         maxTotalstorage: null
     }
 }
+module.exports=plans

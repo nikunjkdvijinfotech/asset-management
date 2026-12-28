@@ -22,5 +22,5 @@ const projectSchema = new mongoose.Schema({
 
 },{timestamps:true})
 
-const  projectModel=mongoose.model("project",projectModel)
+const  projectModel=mongoose.model("project",projectSchema)
 module.exports=projectModel;
