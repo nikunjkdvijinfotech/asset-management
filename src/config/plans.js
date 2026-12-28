@@ -1,5 +1,14 @@
-const imgkit=require("@imagekit/nodejs")
+const MB = 1024 * 1024
 
-const imagekit=new imagekit({
-    privatekey:
-})
+const plans = {
+    free: {
+        maxprojects: 1,
+        maxFilsize: 10 * MB,
+        maxTotalstorage: 50 * MB
+    },
+    paid: {
+        maxprojects: null,
+        maxFilsize: null,
+        maxTotalstorage: null
+    }
+}

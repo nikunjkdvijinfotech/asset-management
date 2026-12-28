@@ -21,7 +21,16 @@ const subcribSchema = new mongoose.Schema({
         type: String,
         required: true,
         enum: ["active", "expired"],
-        default: "active"
+          default: "active"
+    },
+    stripeCustomerId: {
+        type: String,
+    },
+    stripeSubscriptionId: {
+        type: String,
+    },
+    stripePriceId: {
+        type: String,
     }
 }, { timestamps: true })
 

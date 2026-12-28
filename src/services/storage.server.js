@@ -1,10 +1,24 @@
-require("dotenv").config()
-const app = require("../app")
-const mongoose = require("../db/db")
-mongoose();
+const { Imagekit, toFile } = require("@imagekit/nodejs");
 
+const imagekit = new Imagekit({
+    privateKey: process.env.IMAGEKIT_PRIVET_KEY
+});
 
+async function uplodfile(buffer, filename, folder = "/assets") {
+    const file = await toFile(buffer, filename)
+    const result = await imagekit.file.upload({
+        file,
+        filename,
+        folder
+    });
+    return {
+        url: result.url,
+        fileId: result.fileId
+    }
+}
 
-app.listen(3000, () => {
-    console.log("server started on port no. 3000...");
-})
+async function deleteFile(fileId) {
+    return await imagekit.file.delete(fileId);
+
+}
+module.exports = { uplodfile, deleteFile }
