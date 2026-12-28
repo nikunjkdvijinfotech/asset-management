@@ -119,7 +119,7 @@ async function login(req, res) {
         id: user._id,
         role: user.role
     }, process.env.JWT_PRIVET_KEY,
-        { expiresIn: "2m" }
+        { expiresIn: "1h" }
     )
 
     const refreshToken = jwt.sign({
@@ -198,7 +198,7 @@ async function refreshToken(req, res) {
         const newToken = jwt.sign({
             id: decoded.id,
             role: decoded.role
-        }, process.env.JWT_PRIVET_KEY, { expiresIn: "2m" })
+        }, process.env.JWT_PRIVET_KEY, { expiresIn: "1h" })
 
         session.token = newToken
         await session.save()

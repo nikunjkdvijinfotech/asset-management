@@ -23,7 +23,7 @@ async function projectPaln(req, res, next) {
             user: req.user.id,
         })
         if (project.length >= plans.free.maxprojects) {
-            return res.status(403).send({ message: " you are not new project , you can plan upgrade." })
+            return res.status(403).send({ message: " you are not make new project , you can plan upgrade." })
         }
         req.plan = "free"
         next()
