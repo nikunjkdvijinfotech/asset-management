@@ -1,24 +1,41 @@
-const { ImageKit, toFile } = require("@imagekit/nodejs");
+const cloudinary = require("cloudinary").v2;
 
-const imagekit = new ImageKit({
-    privateKey: process.env.IMAGEKIT_PRIVET_KEY
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-async function uplodfile(buffer, filename, folder = "/assets") {
-    const file = await toFile(buffer, filename)
-    const result = await imagekit.files.upload({
-        file,
-        fileName: filename,
-        folder
+function uplodfile(buffer, filename, folder = "assets") {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder,
+                resource_type: "auto",
+                filename_override: filename,
+                use_filename: true,
+                unique_filename: true
+            },
+            (error, result) => {
+                if (error) {
+                    return reject(error);
+                }
+                resolve({
+                    url: result.secure_url,
+                    fileId: result.public_id,
+                    resourceType: result.resource_type
+                });
+            }
+        );
+
+        stream.end(buffer);
     });
-    return {
-        url: result.url,
-        fileId: result.fileId
-    }
 }
 
-async function deleteFile(fileId) {
-    return await imagekit.files.delete(fileId);
-
+async function deleteFile(fileId, resourceType = "image") {
+    return await cloudinary.uploader.destroy(fileId, {
+        resource_type: resourceType
+    });
 }
-module.exports = { uplodfile, deleteFile }
+
+module.exports = { uplodfile, deleteFile };

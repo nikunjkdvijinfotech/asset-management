@@ -31,6 +31,10 @@ const assetSchema = new mongoose.Schema({
     fileId: {
         type: String,
         required: true,
+    },
+    resourceType: {
+        type: String,
+        default: "image"
     }
 
 }, { timestamps: true })
